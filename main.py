@@ -1,22 +1,20 @@
-"""Write a one-line pitch for Indonesia to /output/entry.txt.
+#!/usr/bin/env python3
+"""Entry program for the make.fun contest 'Indonesia in One Line'.
 
-The pitch is a single sentence in Bahasa Indonesia (under 280
-characters) showing what Rp50 ribu buys: street food, sweet iced
-tea, and a Kuta sunset. The program writes it verbatim as UTF-8.
+Writes the contest entry line, verbatim, to /output/entry.txt.
+Pure Python 3 standard library, no third-party dependencies.
 """
 
 import os
 
 ENTRY = "Rp50 ribu: nasi goreng pinggir jalan, es teh manis, dan sunset di Kuta yang bikin lupa pulang — di Indonesia dompetmu boleh tipis, harimu tidak."
 
-OUTPUT_PATH = "/output/entry.txt"
 
-
-def main():
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    print(f"Wrote {len(ENTRY)} characters to {OUTPUT_PATH}")
+def main() -> None:
+    output_path = os.path.join("/output", "entry.txt")
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
