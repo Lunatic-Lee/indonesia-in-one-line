@@ -9,6 +9,9 @@ import os
 
 ENTRY = "Rp50 ribu: nasi goreng pinggir jalan, es teh manis, dan sunset di Kuta yang bikin lupa pulang — di Indonesia dompetmu boleh tipis, harimu tidak."
 
+# Entry must be a single line of 1-280 characters (contest limit).
+assert 1 <= len(ENTRY) <= 280 and "\n" not in ENTRY and "\r" not in ENTRY, "ENTRY must be a single line of 1-280 characters"
+
 
 def main() -> None:
     output_path = os.path.join("/output", "entry.txt")
